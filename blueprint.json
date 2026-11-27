@@ -1,0 +1,53 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "PulseOps — AI Infrastructure & Cloud Cost Telemetry",
+        "blogdescription": "SaaS Telemetry Platform + Elementor Custom Widgets"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "elementor"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/ShehabGamal/pulseops-saas",
+        "ref": "HEAD",
+        "path": "wp-content/plugins/portfolio-elementor-widgets"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "portfolio-elementor-widgets"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/ShehabGamal/pulseops-saas",
+        "ref": "HEAD",
+        "path": "wp-content/themes/pulseops-saas"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "pulseops-saas"
+      }
+    }
+  ]
+}
